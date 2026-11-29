@@ -75,6 +75,11 @@ $opt2 = $isTrueFalse ? 'Falso' : ($q['option2'] ?? '');
                         </div>
                         <p><?php echo htmlspecialchars($q['question']); ?></p>
 
+                        <?php if (!empty($q['image_url']) && file_exists('../assets/image/questions/' . $q['image_url'])): ?>
+                        <img class="question-image" src="<?php echo htmlspecialchars('../assets/image/questions/' . $q['image_url']); ?>"
+                            alt="Immagine domanda">
+                        <?php endif; ?>
+
                         <?php if (!$isClickFirst): ?>
                             <div class="options-grid">
                                 <div <?php if ($activeRound): ?>id="option-1" <?php endif; ?>class="option-btn"><?php echo htmlspecialchars($opt1); ?></div>

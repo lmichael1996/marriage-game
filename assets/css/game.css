@@ -229,6 +229,15 @@
   padding: 35px 25px;
 }
 
+.question-image {
+  display: block;
+  max-width: calc(100% - 50px);
+  max-height: 220px;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
 /* Timer */
 #timer,
 #timer-value {

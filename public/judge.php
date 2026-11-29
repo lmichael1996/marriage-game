@@ -39,6 +39,7 @@ $judge = authJudge();
                     </div>
 
                     <p id="question-text"></p>
+                    <img id="question-image" class="question-image" src="" alt="Immagine domanda" style="display: none;">
 
                     <div id="options-container" class="options-grid" style="display: none;"></div>
 
@@ -162,6 +163,14 @@ $judge = authJudge();
             const isClickFirst = currentRoundType === 'clickfirst';
             document.getElementById('category-name').textContent = (isClickFirst ? '⚡ ' : '') + catName;
             document.getElementById('question-text').textContent = round.question || '';
+            const questionImage = document.getElementById('question-image');
+            if (round.image_url) {
+                questionImage.src = '../assets/image/questions/' + round.image_url;
+                questionImage.style.display = 'block';
+            } else {
+                questionImage.src = '';
+                questionImage.style.display = 'none';
+            }
 
             // Mostra le opzioni di risposta
             const optionsContainer = document.getElementById('options-container');

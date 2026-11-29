@@ -41,8 +41,8 @@ const MV_SITE_URL = "https://www.mvmusicaeventi.it";
 
                 <div id="game-screen" style="display: none;">
                     <div class="round-info">
-                        <img id="question-image" src="" alt="" style="display:none;max-width:100%;max-height:180px;border-radius:8px;margin-bottom:10px;object-fit:contain;">
                         <p id="question-text"></p>
+                        <img id="question-image" class="question-image" src="" alt="" style="display:none;">
                     </div>
 
                     <div id="answer-grid" class="options-grid">
