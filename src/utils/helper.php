@@ -149,16 +149,40 @@ function buildQuestionData(): array {
         }
         $imageUrl = null;
     } elseif (!empty($_FILES['question_image']['name'])) {
-        $file    = $_FILES['question_image'];
-        $allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-        if (!in_array($file['type'], $allowed, true)) {
-            return ['success' => false, 'error' => 'Formato immagine non supportato (jpeg/png/gif/webp)'];
+        $file = $_FILES['question_image'];
+
+        if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
+            return ['success' => false, 'error' => 'Errore durante il caricamento dell’immagine'];
         }
+
         if ($file['size'] > 5 * 1024 * 1024) {
             return ['success' => false, 'error' => 'Immagine troppo grande (max 5 MB)'];
         }
-        $ext      = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-        $filename = uniqid('q_', true) . '.' . $ext;
+
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($file['tmp_name']);
+        $mimeExtensions = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/gif'  => 'gif',
+            'image/webp' => 'webp',
+        ];
+
+        if (!isset($mimeExtensions[$mime])) {
+            return ['success' => false, 'error' => 'Formato immagine non supportato (jpeg/png/gif/webp)'];
+        }
+
+        $dimensions = @getimagesize($file['tmp_name']);
+        if ($dimensions === false) {
+            return ['success' => false, 'error' => 'File immagine non valido'];
+        }
+
+        [$width, $height] = $dimensions;
+        if ($width > 1600 || $height > 1600) {
+            return ['success' => false, 'error' => 'Immagine troppo grande (max 1600×1600 px)'];
+        }
+
+        $filename = uniqid('q_', true) . '.' . $mimeExtensions[$mime];
         $uploadDir = dirname(__DIR__, 2) . '/assets/image/questions/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
@@ -169,6 +193,8 @@ function buildQuestionData(): array {
                 if (file_exists($old)) unlink($old);
             }
             $imageUrl = $filename;
+        } else {
+            return ['success' => false, 'error' => 'Impossibile salvare l’immagine'];
         }
     }
     $data['image_url'] = $imageUrl ?: null;

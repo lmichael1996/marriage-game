@@ -143,7 +143,7 @@ class RoundRepo {
             SELECT r.id, r.room_id, r.question_id,
                    q.id as q_id, q.question_type,
                    q.question, q.option1, q.option2, q.option3, q.option4,
-                   q.correct_answer, q.timer,
+                   q.correct_answer, q.timer, q.image_url,
                    qc.category_name, qc.color as category_color,
                    rm.status_room
             FROM rounds r

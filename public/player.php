@@ -294,7 +294,7 @@ const MV_SITE_URL = "https://www.mvmusicaeventi.it";
 
             document.getElementById('question-text').textContent = round.question || '';
             const qImg = document.getElementById('question-image');
-            if (round.image_url) {
+            if (round.image_url && round.question_type !== 'clickfirst') {
                 qImg.src = '../assets/image/questions/' + round.image_url;
                 qImg.style.display = 'block';
             } else {
